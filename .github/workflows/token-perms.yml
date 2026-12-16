@@ -1,0 +1,12 @@
+name: Probe token permissions
+on:
+  pull_request:
+    types: [labeled]
+permissions: {}
+jobs:
+  perms:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: echo "head=${{ github.event.pull_request.head.repo.full_name }} base=${{ github.repository }}"
